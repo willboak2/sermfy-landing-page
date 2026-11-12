@@ -18,7 +18,7 @@ export const LINKS = {
   creator: "https://creator.sermfy.com",
   members: "https://members.sermfy.com",
   /**
-   * Admin, Go and Presenter files are in Cloudflare R2 (sermfy-media bucket, downloads/), which
+   * Admin, Go, Presenter and Camera files are in Cloudflare R2 (sermfy-media bucket, downloads/), which
    * doesn't charge per download; Remote is still in the Neon `downloads` bucket.
    */
   membersAndroid: "https://members.sermfy.com/download/android",
@@ -27,6 +27,8 @@ export const LINKS = {
   remoteAndroid:
     "https://br-dry-term-b1sgkcop.storage.c-5.eu-central-1.aws.neon.tech/downloads/remote/latest/Sermfy-Remote.apk",
   remotePrivacy: "/privacy/sermfy-remote",
+  cameraAndroid: "https://media.smartblogz.com/downloads/camera/latest/Sermfy-Camera.apk",
+  cameraPrivacy: "/privacy/sermfy-camera",
   /** Same file Studio's /download/presenter serves once "presenter" is in its DOWNLOADS_PRODUCTS. */
   presenterWindows:
     "https://media.smartblogz.com/downloads/presenter/latest/Sermfy-Presenter-Setup.exe",
@@ -98,6 +100,12 @@ export const SCREENS = {
     alt: "Sermfy Remote on a phone: Stream Remote, Presenter Remote and Lyrics Sender",
     width: 1080,
     height: 2400,
+  },
+  cameraOnAir: {
+    src: "/screens/camera-phone-on-air.webp",
+    alt: "Sermfy Camera on a phone held sideways: the picture with the ON AIR tally and Sermfy Stream's link readout",
+    width: 1600,
+    height: 720,
   },
   memberPortal: { src: null, alt: "Sermfy Members app", width: 1170, height: 2532 },
   adminApp: { src: null, alt: "Sermfy Admin app", width: 1170, height: 2532 },
@@ -484,6 +492,19 @@ export const APP_GROUPS: { id: string; title: string; apps: App[] }[] = [
         secondary: { label: "Privacy", href: LINKS.remotePrivacy },
         note: "Version 1.0.0, about 33 MB",
         screen: "remoteHome",
+      },
+      {
+        id: "sermfy-camera",
+        name: "Sermfy Camera",
+        icon: { src: "/brand/camera-icon.png", width: 256, height: 256, full: true },
+        description: "Turns a phone into a wireless camera for Sermfy Stream, with ON AIR tally. Scan the code Sermfy Stream shows to connect.",
+        platforms: "Android app. Works with Sermfy Stream on Windows and Mac.",
+        status: "available",
+        statusLabel: "Android download",
+        action: { label: "Download for Android", href: LINKS.cameraAndroid },
+        secondary: { label: "Privacy", href: LINKS.cameraPrivacy },
+        note: "Version 1.0.1, about 15 MB",
+        screen: "cameraOnAir",
       },
     ],
   },
