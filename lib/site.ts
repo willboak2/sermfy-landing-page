@@ -17,16 +17,19 @@ export const LINKS = {
   go: "https://go.sermfy.com",
   creator: "https://creator.sermfy.com",
   members: "https://members.sermfy.com",
-  /** Android app files, in the public `downloads` bucket next to the Stream installers. */
+  /**
+   * Admin, Go and Presenter files are in Cloudflare R2 (sermfy-media bucket, downloads/), which
+   * doesn't charge per download; Remote is still in the Neon `downloads` bucket.
+   */
   membersAndroid: "https://members.sermfy.com/download/android",
-  adminAndroid: "https://br-dry-term-b1sgkcop.storage.c-5.eu-central-1.aws.neon.tech/downloads/admin/latest/Sermfy-Admin.apk",
-  goAndroid: "https://br-dry-term-b1sgkcop.storage.c-5.eu-central-1.aws.neon.tech/downloads/go/latest/Sermfy-Go.apk",
+  adminAndroid: "https://media.smartblogz.com/downloads/admin/latest/Sermfy-Admin.apk",
+  goAndroid: "https://media.smartblogz.com/downloads/go/latest/Sermfy-Go.apk",
   remoteAndroid:
     "https://br-dry-term-b1sgkcop.storage.c-5.eu-central-1.aws.neon.tech/downloads/remote/latest/Sermfy-Remote.apk",
   remotePrivacy: "/privacy/sermfy-remote",
   /** Same file Studio's /download/presenter serves once "presenter" is in its DOWNLOADS_PRODUCTS. */
   presenterWindows:
-    "https://br-dry-term-b1sgkcop.storage.c-5.eu-central-1.aws.neon.tech/downloads/presenter/latest/Sermfy-Presenter-Setup.exe",
+    "https://media.smartblogz.com/downloads/presenter/latest/Sermfy-Presenter-Setup.exe",
   help: "https://help.sermfy.com",
   email: "mailto:support@mail.sermfy.com",
 } as const;
@@ -439,7 +442,7 @@ export const APP_GROUPS: { id: string; title: string; apps: App[] }[] = [
         status: "available",
         statusLabel: "Android download",
         action: { label: "Download for Android", href: LINKS.adminAndroid },
-        note: "Version 0.2.1, about 92 MB",
+        note: "Version 0.2.3, about 92 MB",
         screen: "adminApp",
       },
       {
@@ -508,7 +511,7 @@ export const APP_GROUPS: { id: string; title: string; apps: App[] }[] = [
         statusLabel: "Available",
         action: { label: "Download for Windows", href: LINKS.presenterWindows },
         secondary: { label: "See Presenter", href: "/products/presenter" },
-        note: "Version 0.2.0, about 243 MB",
+        note: "Version 0.2.1, about 243 MB",
         screen: "presenterScripture",
       },
     ],
