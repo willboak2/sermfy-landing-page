@@ -57,15 +57,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             >
               {p.primary.label}
             </a>
-            {p.moreDownloads?.map((d) => (
-              <a
-                key={d.href}
-                href={d.href} {...newTab(d.href)}
-                className="rounded-full bg-sermfy-green px-7 py-3 text-[15px] font-medium text-white transition-colors hover:bg-sermfy-green-dark"
-              >
-                {d.label}
-              </a>
-            ))}
             {p.secondary ? (
               <a href={p.secondary.href} {...newTab(p.secondary.href)} className="group inline-flex items-center gap-1.5 px-5 py-3 text-[15px] font-medium">
                 {p.secondary.label}
@@ -74,13 +65,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             ) : null}
           </div>
           <p className={`mt-4 text-sm ${dark ? "text-on-dark-soft" : "text-ink-soft"}`}>{p.platforms}</p>
-          {p.smallLink ? (
-            <p className="mt-2 text-sm">
-              <a href={p.smallLink.href} {...newTab(p.smallLink.href)} className={`hover:underline ${dark ? "text-on-dark-soft" : "text-ink-soft"}`}>
-                {p.smallLink.label}
-              </a>
-            </p>
-          ) : null}
         </div>
         <div className="mx-auto mt-16 max-w-6xl animate-rise px-4 md:mt-20 md:px-8">
           <ProductVisual product={p} preload />
@@ -126,15 +110,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             >
               {p.primary.label}
             </a>
-            {p.moreDownloads?.map((d) => (
-              <a
-                key={d.href}
-                href={d.href} {...newTab(d.href)}
-                className="rounded-full bg-sermfy-green px-7 py-3 text-[15px] font-medium text-white transition-colors hover:bg-sermfy-green-dark"
-              >
-                {d.label}
-              </a>
-            ))}
             <Link href="/apps" className="group inline-flex items-center gap-1.5 px-5 py-3 text-[15px] font-medium">
               All Sermfy apps
               <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />

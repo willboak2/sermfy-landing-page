@@ -32,10 +32,6 @@ export const LINKS = {
   /** Same file Studio's /download/presenter serves once "presenter" is in its DOWNLOADS_PRODUCTS. */
   presenterWindows:
     "https://media.smartblogz.com/downloads/presenter/latest/Sermfy-Presenter-Setup.exe",
-  presenterMacAppleChip:
-    "https://media.smartblogz.com/downloads/presenter/latest/Sermfy-Presenter-mac-arm64.dmg",
-  presenterMacIntel:
-    "https://media.smartblogz.com/downloads/presenter/latest/Sermfy-Presenter-mac-x64.dmg",
   help: "https://help.sermfy.com",
   email: "mailto:support@mail.sermfy.com",
 } as const;
@@ -137,10 +133,6 @@ export type Product = {
   frame: "browser" | "monitor" | "laptop";
   platforms: string;
   primary: { label: string; href: string };
-  /** More download buttons, shown next to `primary` in the same style (e.g. Mac next to Windows). */
-  moreDownloads?: { label: string; href: string }[];
-  /** A small link under the platforms line (e.g. the Intel Mac file). */
-  smallLink?: { label: string; href: string };
   secondary?: { label: string; href: string };
 };
 
@@ -323,10 +315,8 @@ export const PRODUCTS: Product[] = [
     hero: "presenterScripture",
     gallery: ["presenterLyrics", "presenterSlides"],
     frame: "laptop",
-    platforms: "Windows 10 or 11, 64-bit. Mac with macOS 12 or later.",
-    primary: { label: "Download for Windows", href: LINKS.presenterWindows },
-    moreDownloads: [{ label: "Download for Mac", href: LINKS.presenterMacAppleChip }],
-    smallLink: { label: "Mac with an Intel chip? Get the Intel version", href: LINKS.presenterMacIntel },
+    platforms: "Windows and Mac",
+    primary: { label: "Download", href: LINKS.downloads },
     secondary: { label: "Plans and accounts", href: LINKS.studioPresenter },
   },
   {
@@ -400,10 +390,6 @@ export type App = {
   /** Anchor on /apps, e.g. /apps#sermfy-go (the Go website's Get the app links there). */
   id?: string;
   action?: { label: string; href: string };
-  /** More download buttons in the same style as `action` (e.g. Mac next to Windows). */
-  moreActions?: { label: string; href: string }[];
-  /** A small text link next to `secondary` (e.g. the Intel Mac file). */
-  smallLink?: { label: string; href: string };
   secondary?: { label: string; href: string };
   /** A line under the buttons, e.g. version and size. */
   note?: string;
@@ -540,15 +526,13 @@ export const APP_GROUPS: { id: string; title: string; apps: App[] }[] = [
         name: "Sermfy Presenter",
         icon: { src: "/brand/presenter-mark.png", width: 316, height: 260 },
         description: "Lyrics, scripture and slides for the big screen.",
-        platforms: "Windows 10 or 11, 64-bit. Mac with macOS 12 or later.",
+        platforms: "Windows and Mac",
         id: "sermfy-presenter",
         status: "available",
         statusLabel: "Available",
-        action: { label: "Download for Windows", href: LINKS.presenterWindows },
-        moreActions: [{ label: "Download for Mac", href: LINKS.presenterMacAppleChip }],
-        smallLink: { label: "Intel Mac version", href: LINKS.presenterMacIntel },
+        action: { label: "Download", href: LINKS.downloads },
         secondary: { label: "See Presenter", href: "/products/presenter" },
-        note: "Version 0.2.5. Windows about 243 MB, Mac about 280 MB.",
+        note: "Version 0.2.5",
         screen: "presenterScripture",
       },
     ],

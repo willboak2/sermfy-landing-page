@@ -93,7 +93,7 @@ function AppCard({ app: a, light }: { app: App; light: boolean }) {
           </div>
           <p className="mt-1 text-sm text-ink-soft">{a.platforms}</p>
           <p className="mt-3 leading-relaxed text-ink">{a.description}</p>
-          {a.action || a.secondary || a.moreActions || a.smallLink ? (
+          {a.action || a.secondary ? (
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
               {a.action ? (
                 <a
@@ -103,23 +103,9 @@ function AppCard({ app: a, light }: { app: App; light: boolean }) {
                   {a.action.label}
                 </a>
               ) : null}
-              {a.moreActions?.map((m) => (
-                <a
-                  key={m.href}
-                  href={m.href} {...newTab(m.href)}
-                  className="inline-flex rounded-full bg-ink px-5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                >
-                  {m.label}
-                </a>
-              ))}
               {a.secondary ? (
                 <a href={a.secondary.href} {...newTab(a.secondary.href)} className="text-sm font-medium text-ink hover:underline">
                   {a.secondary.label}
-                </a>
-              ) : null}
-              {a.smallLink ? (
-                <a href={a.smallLink.href} {...newTab(a.smallLink.href)} className="text-sm font-medium text-ink hover:underline">
-                  {a.smallLink.label}
                 </a>
               ) : null}
             </div>
