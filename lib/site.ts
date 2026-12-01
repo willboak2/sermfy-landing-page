@@ -18,14 +18,13 @@ export const LINKS = {
   creator: "https://creator.sermfy.com",
   members: "https://members.sermfy.com",
   /**
-   * Admin, Go, Presenter and Camera files are in Cloudflare R2 (sermfy-media bucket, downloads/), which
-   * doesn't charge per download; Remote is still in the Neon `downloads` bucket.
+   * Admin, Go, Presenter, Camera and Remote files are in Cloudflare R2 (sermfy-media bucket, downloads/),
+   * which doesn't charge per download.
    */
   membersAndroid: "https://members.sermfy.com/download/android",
   adminAndroid: "https://media.smartblogz.com/downloads/admin/latest/Sermfy-Admin.apk",
   goAndroid: "https://media.smartblogz.com/downloads/go/latest/Sermfy-Go.apk",
-  remoteAndroid:
-    "https://br-dry-term-b1sgkcop.storage.c-5.eu-central-1.aws.neon.tech/downloads/remote/latest/Sermfy-Remote.apk",
+  remoteAndroid: "https://media.smartblogz.com/downloads/remote/latest/Sermfy-Remote.apk",
   remotePrivacy: "/privacy/sermfy-remote",
   cameraAndroid: "https://media.smartblogz.com/downloads/camera/latest/Sermfy-Camera.apk",
   cameraPrivacy: "/privacy/sermfy-camera",
@@ -490,7 +489,7 @@ export const APP_GROUPS: { id: string; title: string; apps: App[] }[] = [
         statusLabel: "Android download",
         action: { label: "Download for Android", href: LINKS.remoteAndroid },
         secondary: { label: "Privacy", href: LINKS.remotePrivacy },
-        note: "Version 1.0.0, about 33 MB",
+        note: "Version 1.0.1, about 33 MB",
         screen: "remoteHome",
       },
       {
