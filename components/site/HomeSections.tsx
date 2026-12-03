@@ -270,7 +270,7 @@ export function AppIconGrid({ linked = false }: { linked?: boolean }) {
         const inner = (
           <>
             <span
-              className={`flex aspect-square w-full max-w-[120px] items-center justify-center overflow-hidden rounded-[22%] shadow-sm ring-1 ring-black/5 ${a.tile ?? ""}`}
+              className={`flex aspect-square w-full max-w-[72px] items-center sm:max-w-[120px] justify-center overflow-hidden rounded-[22%] shadow-sm ring-1 ring-black/5 ${a.tile ?? ""}`}
             >
               <Image
                 src={a.src}
