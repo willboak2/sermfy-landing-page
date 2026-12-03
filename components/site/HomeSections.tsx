@@ -232,8 +232,8 @@ export function AppsTeaser() {
             On the web, on your phone and on your computer.
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
-            Sign in to Sermfy CMS on the web, download Sermfy Members and Sermfy Go for Android, and install
-            Sermfy Stream and Sermfy Presenter on your computer.
+            Sign in to Sermfy CMS on the web, download Sermfy Members, Sermfy Go, Sermfy Remote and Sermfy
+            Camera for Android, and install Sermfy Stream and Sermfy Presenter on your computer.
           </p>
           <Link
             href="/apps"
@@ -243,34 +243,59 @@ export function AppsTeaser() {
           </Link>
         </Reveal>
         <Reveal delay={80}>
-          <ul className="grid grid-cols-3 gap-4 sm:gap-6">
-            {[
-              { src: "/brand/sermfy-mark.png", label: "CMS", tile: "bg-white" },
-              { src: "/brand/admin-icon.png", label: "Admin", full: true },
-              { src: "/brand/member-icon.png", label: "Member", full: true },
-              { src: "/brand/go-icon.png", label: "Go", full: true },
-              { src: "/brand/stream-mark.png", label: "Stream", tile: "bg-charcoal" },
-              { src: "/brand/presenter-mark.png", label: "Presenter", tile: "bg-white" },
-            ].map((a) => (
-              <li key={a.label} className="flex flex-col items-center gap-3">
-                <span
-                  className={`flex aspect-square w-full max-w-[120px] items-center justify-center overflow-hidden rounded-[22%] shadow-sm ring-1 ring-black/5 ${a.tile ?? ""}`}
-                >
-                  <Image
-                    src={a.src}
-                    alt=""
-                    width={256}
-                    height={256}
-                    className={a.full ? "size-full object-cover" : "h-[45%] w-auto"}
-                  />
-                </span>
-                <span className="text-sm text-ink-soft">{a.label}</span>
-              </li>
-            ))}
-          </ul>
+          <AppIconGrid />
         </Reveal>
       </div>
     </section>
+  );
+}
+
+/** The app icons, in the order the home page shows them. href points at the app's card (or its group, first in it) on /apps. */
+const APP_ICONS: { src: string; label: string; href: string; tile?: string; full?: boolean }[] = [
+  { src: "/brand/sermfy-mark.png", label: "CMS", href: "#web", tile: "bg-white" },
+  { src: "/brand/admin-icon.png", label: "Admin", href: "#sermfy-admin", full: true },
+  { src: "/brand/member-icon.png", label: "Member", href: "#sermfy-members", full: true },
+  { src: "/brand/go-icon.png", label: "Go", href: "#sermfy-go", full: true },
+  { src: "/brand/stream-mark.png", label: "Stream", href: "#desktop", tile: "bg-charcoal" },
+  { src: "/brand/presenter-mark.png", label: "Presenter", href: "#sermfy-presenter", tile: "bg-white" },
+  { src: "/brand/remote-icon.png", label: "Remote", href: "#sermfy-remote", full: true },
+  { src: "/brand/camera-icon.png", label: "Camera", href: "#sermfy-camera", full: true },
+];
+
+/** Icon grid of every app. With linked, each icon jumps to its card on the Apps page. */
+export function AppIconGrid({ linked = false }: { linked?: boolean }) {
+  return (
+    <ul className="grid grid-cols-4 gap-3 sm:gap-6">
+      {APP_ICONS.map((a) => {
+        const inner = (
+          <>
+            <span
+              className={`flex aspect-square w-full max-w-[120px] items-center justify-center overflow-hidden rounded-[22%] shadow-sm ring-1 ring-black/5 ${a.tile ?? ""}`}
+            >
+              <Image
+                src={a.src}
+                alt=""
+                width={256}
+                height={256}
+                className={a.full ? "size-full object-cover" : "h-[45%] w-auto"}
+              />
+            </span>
+            <span className="text-sm text-ink-soft">{a.label}</span>
+          </>
+        );
+        return (
+          <li key={a.label}>
+            {linked ? (
+              <a href={a.href} className="flex flex-col items-center gap-3">
+                {inner}
+              </a>
+            ) : (
+              <div className="flex flex-col items-center gap-3">{inner}</div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

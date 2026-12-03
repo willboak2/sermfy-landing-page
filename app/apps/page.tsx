@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { APP_GROUPS, SCREENS, type App } from "@/lib/site";
 import { Shot } from "@/components/site/Frames";
+import { AppIconGrid } from "@/components/site/HomeSections";
 import Reveal from "@/components/marketing/Reveal";
 import { newTab } from "@/lib/links";
 
@@ -28,6 +29,9 @@ export default function AppsPage() {
           <p className="mt-6 max-w-2xl animate-rise text-lg leading-relaxed text-ink-soft md:text-xl">
             Where to find each app, what it runs on, and whether it&apos;s ready today.
           </p>
+          <div className="mt-10 max-w-xl">
+            <AppIconGrid linked />
+          </div>
           <nav aria-label="App types" className="mt-8 flex flex-wrap gap-2">
             {APP_GROUPS.map((g) => (
               <a
