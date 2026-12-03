@@ -265,7 +265,7 @@ const APP_ICONS: { src: string; label: string; href: string; tile?: string; full
 /** Icon grid of every app. With linked, each icon jumps to its card on the Apps page. */
 export function AppIconGrid({ linked = false }: { linked?: boolean }) {
   return (
-    <ul className="grid grid-cols-4 gap-3 sm:gap-6">
+    <ul className="grid grid-cols-3 gap-4 sm:grid-cols-4 sm:gap-6">
       {APP_ICONS.map((a) => {
         const inner = (
           <>
