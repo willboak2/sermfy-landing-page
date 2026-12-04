@@ -130,6 +130,8 @@ export type Product = {
   name: string;
   /** What kind of software it is, shown above the name in the homepage catalogue. */
   category: string;
+  /** A few words under the name on the homepage catalogue card. */
+  short: string;
   /** One line for menus and the product grid. */
   summary: string;
   headline: string;
@@ -154,6 +156,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: "cms",
     category: "Church Management System",
+    short: "Members, attendance, giving and reports in one place.",
     name: "Sermfy CMS",
     summary: "Church management for members, attendance, finance and more.",
     headline: "Run the whole church from one place.",
@@ -226,6 +229,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: "stream",
     category: "Live Production and Streaming",
+    short: "Switch cameras, add titles and go live everywhere.",
     name: "Sermfy Stream",
     summary: "Live video production and streaming for services and events.",
     headline: "Produce live. Stream everywhere.",
@@ -287,6 +291,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: "presenter",
     category: "Presentation and Scripture Projection",
+    short: "Scripture, songs and slides on any screen.",
     name: "Sermfy Presenter",
     summary: "Lyrics, scripture and slides on the big screen.",
     headline: "Scripture, songs and slides on any screen.",
@@ -339,6 +344,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: "go",
     category: "Podcasts and Audio Content",
+    short: "Sermons and podcasts from churches and creators.",
     name: "Sermfy Go",
     summary: "Podcasts from churches, ministries and creators.",
     headline: "Sermons and podcasts, wherever you are.",
@@ -406,7 +412,7 @@ export const UPCOMING: {
     id: "evventry",
     name: "Evventry",
     category: "Event Management and Ticketing",
-    summary: "Create events, sell tickets and check people in at the door.",
+    summary: "Sell tickets and check people in.",
     mark: { src: "/brand/evventry-mark.png", width: 388, height: 418 },
   },
 ];

@@ -75,7 +75,7 @@ function PanelText({ product, dark = false, className = "" }: { product: Product
       </p>
       <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.03em] md:mt-2 md:text-4xl">{product.name}</h2>
       <p className={`mt-2.5 max-w-md md:mt-4 text-pretty text-[15px] leading-relaxed md:text-base ${dark ? "text-on-dark-soft" : "text-ink-soft"}`}>
-        {product.intro}
+        {product.short}
       </p>
       <ExploreProduct dark={dark} />
     </div>
@@ -148,7 +148,7 @@ function StreamPanel({ product }: { product: Product }) {
         </div>
         <div className="md:self-end">
           <p className="mt-2.5 max-w-md text-pretty text-[15px] leading-relaxed text-on-dark-soft md:mt-0 md:text-base">
-            {product.intro}
+            {product.short}
           </p>
           <ExploreProduct dark />
         </div>
@@ -193,7 +193,7 @@ const PHONE_APPS = [
     id: "sermfy-admin",
     name: "Sermfy Admin",
     category: "Sermfy CMS for church staff",
-    summary: "Members, groups, attendance and finance on your phone. Sign in with your Sermfy CMS login.",
+    summary: "Members, groups, attendance and finance on the go.",
     icon: "/brand/admin-icon.png",
     screen: "adminApp",
     screenBg: "#3388f2",
@@ -203,7 +203,7 @@ const PHONE_APPS = [
     id: "sermfy-members",
     name: "Sermfy Members",
     category: "The app for church members",
-    summary: "Check in with a QR code, follow the Church Feed, join groups, watch and give.",
+    summary: "Check in, follow the Church Feed and give.",
     icon: "/brand/member-icon.png",
     screen: "memberPortal",
     screenBg: "#2448a6",
