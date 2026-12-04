@@ -53,7 +53,12 @@ export const SCREENS = {
   cmsReports: { src: "/screens/cms-finance.webp", alt: "Finance overview with income by month", width: 2560, height: 1600 },
   cmsFollowUp: { src: "/screens/cms-follow-up.webp", alt: "Follow-up overview", width: 2560, height: 1600 },
   cmsAttendance: { src: "/screens/cms-attendance.webp", alt: "Attendance history across branches", width: 2560, height: 1600 },
-  streamProduction: { src: null, alt: "Sermfy Stream production window", width: 1440, height: 900 },
+  streamProduction: {
+    src: "/screens/stream-production.webp",
+    alt: "Sermfy Stream: Preview, Live Output, the inputs and the audio mixer",
+    width: 1918,
+    height: 1034,
+  },
   streamMultiview: { src: null, alt: "Sermfy Stream multiview", width: 1440, height: 900 },
   presenterScripture: {
     src: "/screens/presenter-scripture.webp",
@@ -113,6 +118,8 @@ export type ProductSlug = "cms" | "stream" | "presenter" | "go";
 export type Product = {
   slug: ProductSlug;
   name: string;
+  /** What kind of software it is, shown above the name in the homepage catalogue. */
+  category: string;
   /** One line for menus and the product grid. */
   summary: string;
   headline: string;
@@ -136,6 +143,7 @@ export type Product = {
 export const PRODUCTS: Product[] = [
   {
     slug: "cms",
+    category: "Church Management System",
     name: "Sermfy CMS",
     summary: "Church management for members, attendance, finance and more.",
     headline: "Run the whole church from one place.",
@@ -207,6 +215,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "stream",
+    category: "Live Production and Streaming",
     name: "Sermfy Stream",
     summary: "Live video production and streaming for services and events.",
     headline: "Produce live. Stream everywhere.",
@@ -267,6 +276,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "presenter",
+    category: "Presentation and Scripture Projection",
     name: "Sermfy Presenter",
     summary: "Lyrics, scripture and slides on the big screen.",
     headline: "Scripture, songs and slides on any screen.",
@@ -318,6 +328,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "go",
+    category: "Podcasts and Audio Content",
     name: "Sermfy Go",
     summary: "Podcasts from churches, ministries and creators.",
     headline: "Sermons and podcasts, wherever you are.",
@@ -369,6 +380,38 @@ export const PRODUCTS: Product[] = [
     secondary: { label: "Creator Studio", href: LINKS.creator },
   },
 ];
+
+/**
+ * Products on the way, shown on the homepage as "Coming soon" with no link and no screenshot
+ * (Sermfy Pulse has no app yet; Evventry is not open to the public yet).
+ */
+export const UPCOMING: {
+  id: string;
+  name: string;
+  category: string;
+  summary: string;
+  mark?: { src: string; width: number; height: number };
+}[] = [
+  {
+    id: "pulse",
+    name: "Sermfy Pulse",
+    category: "Kinetic Lyrics and Motion Graphics",
+    summary: "Lyrics that move with the song, and motion graphics that follow the beat.",
+  },
+  {
+    id: "evventry",
+    name: "Evventry",
+    category: "Event Management and Ticketing",
+    summary: "Create events, sell tickets and check people in at the door.",
+    mark: { src: "/brand/evventry-mark.png", width: 388, height: 418 },
+  },
+];
+
+/**
+ * Customer stories for the homepage. Only real words from real customers, each with their
+ * permission. While this is empty the section is hidden on the live site (see docs/website-assets.md).
+ */
+export const TESTIMONIALS: { quote: string; name: string; role: string; organisation: string; product?: ProductSlug }[] = [];
 
 export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);

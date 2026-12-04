@@ -1,26 +1,22 @@
 import {
-  AboutBlock,
-  AppsTeaser,
   ChurchLogos,
-  Hero,
-  ProductCampaign,
-  ProductGrid,
+  ClosingCta,
+  CustomerStories,
+  Ecosystem,
+  ProductCatalogue,
+  WhySermfy,
 } from "@/components/site/HomeSections";
-import { PRODUCTS } from "@/lib/site";
 
+/** The homepage opens on the products themselves, not a headline (owner brief 2026-12-04). */
 export default function HomePage() {
-  const [cms, ...rest] = PRODUCTS;
   return (
     <>
-      <Hero />
-      <ProductGrid />
-      <ProductCampaign product={cms} />
+      <ProductCatalogue />
+      <Ecosystem />
+      <WhySermfy />
+      <CustomerStories />
       <ChurchLogos />
-      {rest.map((p) => (
-        <ProductCampaign key={p.slug} product={p} />
-      ))}
-      <AppsTeaser />
-      <AboutBlock />
+      <ClosingCta />
     </>
   );
 }

@@ -15,11 +15,13 @@ shows only the product mark until a real screenshot is added.
 | `public/screens/go-phone-home.webp` | Go home on a phone (shows from several ministries) | live site, signed out, 2026-11-11 |
 | `public/screens/cms-*.webp` (dashboard, members, attendance, finance, follow-up) | Sermfy CMS | local CMS on DEV, "Sermfy Demo Church" (made-up people, login demo.admin@sermfy.test), 2026-11-10 |
 
+| `public/screens/stream-production.webp` | Sermfy Stream production window (Preview, Live Output, inputs, audio) | owner's own capture, 2026-12-04 |
+
 ## Screenshots still missing
 
 | Key in `SCREENS` | Needed | Why not captured |
 |---|---|---|
-| `streamProduction`, `streamMultiview` | Stream during a real production | No cameras on this PC; best captured on the church PC during a service. |
+| `streamMultiview` | Stream multiview during a real production | Best captured on the church PC during a service. |
 | `creatorStudio` | Creator Studio | Needs a creator login. |
 | `memberPortal`, `adminApp` | Member and Admin apps on a phone | Not captured yet (emulator). |
 
@@ -86,3 +88,10 @@ When a new build goes up, update the version and size in `lib/site.ts` (and in s
 - members.sermfy.com: now a download page for the Android app (sermfy-member branch
   `feature/app-download-landing`), title fixed.
 - stream.sermfy.com does not exist; the site links to studio.sermfy.com instead.
+
+## Homepage catalogue (2026-12-04)
+
+- Sermfy Pulse and Evventry show as "Coming soon" with no link and no screenshot (`UPCOMING` in
+  lib/site.ts). Pulse has no app yet; Evventry's mark is copied from the evventry repo.
+- Customer stories (`TESTIMONIALS` in lib/site.ts) are empty, so the section is hidden on the live
+  site. Add only real quotes, with each customer's permission.

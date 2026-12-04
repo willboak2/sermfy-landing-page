@@ -1,196 +1,206 @@
 import { newTab } from "@/lib/links";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/marketing/Reveal";
-import ProductVisual from "@/components/site/ProductVisual";
-import { PhoneFrame, Shot } from "@/components/site/Frames";
+import { BrowserFrame, LaptopFrame, PhoneFrame, Shot } from "@/components/site/Frames";
 import { ProductTile } from "@/components/site/SiteHeader";
-import { CHURCHES, LOGOS_APPROVED, PRODUCTS, SCREENS, type Product } from "@/lib/site";
+import { CHURCHES, LINKS, LOGOS_APPROVED, PRODUCTS, TESTIMONIALS, UPCOMING, type Product } from "@/lib/site";
 
 const byslug = (s: Product["slug"]) => PRODUCTS.find((p) => p.slug === s)!;
 
-export function Hero() {
-  const cms = byslug("cms");
-  const presenter = byslug("presenter");
-  const go = byslug("go");
+/**
+ * The homepage opens straight on the products (owner brief 2026-12-04): a small label, then one
+ * panel per product with its real screenshot. Sermfy CMS always leads. Every panel is a link to
+ * the product's page; the products still on the way are shown as "Coming soon" with no link.
+ */
+export function ProductCatalogue() {
   return (
-    <section className="overflow-hidden bg-white">
-      <div className="mx-auto max-w-7xl px-4 pt-16 text-center md:px-8 md:pt-24">
-        <h1 className="mx-auto max-w-4xl animate-rise text-balance text-5xl font-semibold tracking-[-0.035em] text-ink md:text-7xl">
-          Manage. Stream. Present. Share.
-        </h1>
-        <p
-          className="mx-auto mt-6 max-w-2xl animate-rise text-pretty text-lg leading-relaxed text-ink-soft md:text-xl"
-          style={{ animationDelay: "80ms" }}
-        >
-          Software for churches, ministries and organisations: manage your people, produce live video, put
-          content on screen and share it with the world.
+    <section id="products" className="scroll-mt-16 bg-mist">
+      <div className="mx-auto max-w-7xl px-4 pb-24 pt-10 md:px-8 md:pb-32 md:pt-14">
+        <p className="flex animate-rise items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
+          <span aria-hidden className="size-1.5 rounded-full bg-sermfy-green" />
+          Our Products
         </p>
-        <div
-          className="mt-9 flex animate-rise flex-col items-center justify-center gap-3 sm:flex-row"
-          style={{ animationDelay: "160ms" }}
-        >
-          <Link
-            href="#products"
-            className="rounded-full bg-sermfy-green px-7 py-3 text-[15px] font-medium text-white transition-colors hover:bg-sermfy-green-dark"
-          >
-            Explore Products
-          </Link>
-          <Link
-            href="/apps"
-            className="group inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-[15px] font-medium text-ink"
-          >
-            Explore Apps
-            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-      </div>
+        <h1 className="sr-only">Sermfy products</h1>
 
-      {/* Campaign grid: real screens from three products */}
-      <div className="mx-auto mt-16 max-w-7xl animate-rise px-4 md:mt-20 md:px-8" style={{ animationDelay: "240ms" }}>
-        <div className="relative">
-          {/* Sermfy CMS always leads (owner 2026-11-10): it is the main screen here. */}
-          <ProductVisual
-            product={cms}
-            preload
-            sizes="(min-width: 1280px) 1150px, 100vw"
-          />
-          <div className="absolute -bottom-8 right-1 w-[27%] min-w-[100px] sm:w-[22%] md:-bottom-10 md:right-8">
-            <PhoneFrame>
-              <Shot screen="goPhoneHome" mark={go.mark.onDark} sizes="260px" dark />
-            </PhoneFrame>
+        <div className="mt-6 grid gap-4 md:gap-5 lg:grid-cols-12">
+          <div className="animate-rise lg:col-span-12" style={{ animationDelay: "60ms" }}>
+            <CmsPanel product={byslug("cms")} />
           </div>
-          {SCREENS[presenter.hero].src ? (
-            <div className="absolute -bottom-8 left-2 hidden w-[38%] md:-bottom-14 md:left-6 md:block">
-              <ProductVisual product={presenter} sizes="440px" />
-            </div>
-          ) : null}
-        </div>
-      </div>
-      <div className="h-20 md:h-32" />
-    </section>
-  );
-}
-
-export function ProductGrid() {
-  return (
-    <section id="products" className="scroll-mt-16 bg-warm py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <h2 className="max-w-3xl text-balance text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-          Built to work together.
-        </h2>
-        <div className="mt-12 grid gap-4 md:grid-cols-2 md:gap-5">
-          {PRODUCTS.map((p, i) => {
-            const dark = p.theme === "dark";
-            return (
-              <Reveal key={p.slug} delay={i * 60}>
-                <Link
-                  href={`/products/${p.slug}`}
-                  className={`group flex h-full flex-col overflow-hidden rounded-3xl transition-transform duration-500 hover:-translate-y-1 ${
-                    dark ? "bg-charcoal text-on-dark" : "bg-white text-ink"
-                  }`}
-                >
-                  <div className="p-7 md:p-9">
-                    <ProductTile product={p} />
-                    <h3 className="mt-6 text-2xl font-semibold tracking-tight">{p.name}</h3>
-                    <p className={`mt-2 max-w-md leading-relaxed ${dark ? "text-on-dark-soft" : "text-ink-soft"}`}>
-                      {p.summary}
-                    </p>
-                    <span
-                      className="mt-5 inline-flex items-center gap-1 text-[15px] font-medium"
-                      style={{ color: dark ? p.accent : undefined }}
-                    >
-                      Learn more
-                      <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                  <div className="mt-auto translate-y-2 px-7 transition-transform duration-500 group-hover:translate-y-0 md:px-9">
-                    <div className="overflow-hidden rounded-t-xl">
-                      <Shot
-                        screen={p.hero}
-                        mark={dark ? p.mark.onDark ?? p.mark.src : p.mark.src}
-                        sizes="(min-width: 768px) 560px, 100vw"
-                        dark={dark}
-                      />
-                    </div>
-                  </div>
-                </Link>
-              </Reveal>
-            );
-          })}
+          <Reveal className="lg:col-span-12">
+            <PresenterPanel product={byslug("presenter")} />
+          </Reveal>
+          <Reveal className="lg:col-span-12">
+            <StreamPanel product={byslug("stream")} />
+          </Reveal>
+          {UPCOMING.map((u, i) => (
+            <Reveal key={u.id} delay={i * 80} className="lg:col-span-6">
+              <UpcomingPanel item={u} />
+            </Reveal>
+          ))}
+          <Reveal className="lg:col-span-12">
+            <GoPanel product={byslug("go")} />
+          </Reveal>
         </div>
       </div>
     </section>
   );
 }
 
-export function ProductCampaign({ product }: { product: Product }) {
-  const dark = product.theme === "dark";
+function panelClass(dark: boolean) {
+  return `group relative block h-full overflow-hidden rounded-[28px] border transition-[border-color,box-shadow] duration-500 ease-out hover:shadow-[0_40px_90px_-50px_rgb(13_17_23/0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sermfy-green ${
+    dark
+      ? "border-white/[0.06] bg-charcoal text-on-dark hover:border-white/[0.16]"
+      : "border-black/[0.06] bg-white text-ink hover:border-black/[0.14]"
+  }`;
+}
+
+/** The screenshot's hover: a small lift, slower than the border so it feels weighted. */
+const LIFT = "transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5";
+
+function PanelText({ product, dark = false, className = "" }: { product: Product; dark?: boolean; className?: string }) {
   return (
-    <section
-      id={product.slug}
-      className={`overflow-hidden py-24 md:py-32 ${dark ? "bg-charcoal text-on-dark" : "bg-white text-ink"}`}
-    >
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="text-[15px] font-semibold" style={{ color: dark ? product.accent : undefined }}>
-            {product.name}
+    <div className={className}>
+      <ProductTile product={product} small />
+      <p
+        className={`mt-6 text-[13px] font-semibold uppercase tracking-[0.12em] ${dark ? "" : "text-ink-soft"}`}
+        style={{ color: dark ? product.accent : undefined }}
+      >
+        {product.category}
+      </p>
+      <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">{product.name}</h2>
+      <p className={`mt-4 max-w-md text-pretty text-[15px] leading-relaxed md:text-base ${dark ? "text-on-dark-soft" : "text-ink-soft"}`}>
+        {product.intro}
+      </p>
+      <ExploreProduct dark={dark} />
+    </div>
+  );
+}
+
+function ExploreProduct({ dark = false }: { dark?: boolean }) {
+  return (
+    <span className={`mt-7 inline-flex items-center gap-2 text-[15px] font-medium ${dark ? "text-white" : "text-ink"}`}>
+      Explore Product
+      <span
+        aria-hidden
+        className={`flex size-7 items-center justify-center rounded-full transition-colors duration-300 ${
+          dark ? "bg-white/10 group-hover:bg-white group-hover:text-ink" : "bg-black/[0.05] group-hover:bg-sermfy-green group-hover:text-white"
+        }`}
+      >
+        <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+      </span>
+    </span>
+  );
+}
+
+/** CMS: text on the left, the dashboard running off the right and bottom edges. */
+function CmsPanel({ product }: { product: Product }) {
+  return (
+    <Link href={`/products/${product.slug}`} className={panelClass(false)}>
+      <div className="grid items-center lg:grid-cols-12">
+        <PanelText product={product} className="p-8 md:p-12 lg:col-span-4 lg:py-16 lg:pr-4" />
+        <div className="pl-8 md:pl-12 lg:col-span-8 lg:pl-0 lg:pt-14">
+          <div className={`-mb-6 w-[118%] md:-mb-10 lg:w-[112%] ${LIFT}`}>
+            <BrowserFrame url="cms.sermfy.com">
+              <Shot screen={product.hero} mark={product.mark.src} sizes="(min-width: 1024px) 900px, 110vw" preload />
+            </BrowserFrame>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+/** Presenter: the laptop on a tint of Presenter's own blue, text on the right. */
+function PresenterPanel({ product }: { product: Product }) {
+  return (
+    <Link href={`/products/${product.slug}`} className={panelClass(false)}>
+      <div className="grid items-center lg:grid-cols-12">
+        <PanelText product={product} className="p-8 md:p-12 lg:order-last lg:col-span-4 lg:py-16 lg:pl-4" />
+        <div className="m-3 rounded-[20px] bg-presenter/[0.07] px-6 pb-8 pt-10 md:m-4 md:px-14 md:pb-12 md:pt-16 lg:col-span-8">
+          <div className={LIFT}>
+            <LaptopFrame>
+              <Shot screen={product.hero} mark={product.mark.src} sizes="(min-width: 1024px) 720px, 100vw" />
+            </LaptopFrame>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+/** Stream: dark, text across the top, the whole production window large underneath. */
+function StreamPanel({ product }: { product: Product }) {
+  return (
+    <Link href={`/products/${product.slug}`} className={panelClass(true)}>
+      <div className="grid gap-x-12 p-8 md:grid-cols-2 md:p-12 md:pb-0">
+        <div>
+          <ProductTile product={product} small />
+          <p className="mt-6 text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: product.accent }}>
+            {product.category}
           </p>
-          <h2 className="mt-3 text-balance text-4xl font-semibold tracking-[-0.03em] md:text-6xl">{product.headline}</h2>
-          <p className={`mx-auto mt-5 max-w-2xl text-pretty text-lg leading-relaxed ${dark ? "text-on-dark-soft" : "text-ink-soft"}`}>
+          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">{product.name}</h2>
+        </div>
+        <div className="md:self-end">
+          <p className="mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-on-dark-soft md:mt-0 md:text-base">
             {product.intro}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            <Link
-              href={`/products/${product.slug}`}
-              className={`rounded-full px-6 py-2.5 text-[15px] font-medium transition-opacity hover:opacity-90 ${
-                dark ? "bg-white text-ink" : "bg-ink text-white"
-              }`}
-            >
-              Explore {product.name.replace("Sermfy ", "")}
-            </Link>
-            <a href={product.primary.href} {...newTab(product.primary.href)} className="group inline-flex items-center gap-1 text-[15px] font-medium">
-              {product.primary.label}
-              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
-          </div>
-        </Reveal>
-
-        <Reveal className="mx-auto mt-14 max-w-6xl md:mt-20">
-          {product.slug === "go" ? (
-            <GoStage product={product} />
-          ) : (
-            <ProductVisual product={product} />
-          )}
-        </Reveal>
-
-        <Reveal>
-          <ul className="mx-auto mt-16 grid max-w-5xl gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-            {product.highlights.map((h) => (
-              <li key={h} className="flex gap-3 text-[15px] leading-relaxed">
-                <Check aria-hidden className="mt-1 size-4 shrink-0" style={{ color: dark ? product.accent : "#19ab5d" }} />
-                <span className={dark ? "text-on-dark" : "text-ink"}>{h}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+          <ExploreProduct dark />
+        </div>
       </div>
-    </section>
+      <div className="px-4 pt-4 md:px-12 md:pt-12">
+        <div className={`-mb-4 overflow-hidden rounded-t-xl border border-b-0 border-white/10 md:-mb-6 ${LIFT}`}>
+          <Shot screen={product.hero} mark={product.mark.src} sizes="(min-width: 1280px) 1180px, 100vw" dark />
+        </div>
+      </div>
+    </Link>
   );
 }
 
-/** Go: the website on a computer next to the phone. */
-function GoStage({ product }: { product: Product }) {
+/** Go: dark, the website with the phone in front of it, text on the left. */
+function GoPanel({ product }: { product: Product }) {
   return (
-    <div className="relative pb-6">
-      <div className="md:w-[86%]">
-        <ProductVisual product={product} />
+    <Link href={`/products/${product.slug}`} className={panelClass(true)}>
+      <div className="grid items-center lg:grid-cols-12">
+        <PanelText product={product} dark className="p-8 md:p-12 lg:col-span-4 lg:py-16 lg:pr-4" />
+        <div className="px-6 pb-8 md:px-12 md:pb-12 lg:col-span-8 lg:py-12 lg:pl-0">
+          <div className={`relative pb-6 ${LIFT}`}>
+            <div className="w-[88%]">
+              <BrowserFrame url="go.sermfy.com" dark>
+                <Shot screen={product.hero} mark={product.mark.onDark} sizes="(min-width: 1024px) 720px, 90vw" dark />
+              </BrowserFrame>
+            </div>
+            <div className="absolute bottom-0 right-0 w-[26%] min-w-[92px] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2">
+              <PhoneFrame>
+                <Shot screen="goPhoneHome" mark={product.mark.onDark} sizes="240px" dark />
+              </PhoneFrame>
+            </div>
+          </div>
+        </div>
       </div>
-      <div className="absolute bottom-0 right-0 w-[28%] min-w-[110px] md:w-[24%]">
-        <PhoneFrame>
-          <Shot screen="goPhoneHome" mark={product.mark.onDark} sizes="300px" dark />
-        </PhoneFrame>
+    </Link>
+  );
+}
+
+/** A product on the way: name, what it is and "Coming soon". No link and no screenshot yet. */
+function UpcomingPanel({ item }: { item: (typeof UPCOMING)[number] }) {
+  return (
+    <div className="relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-[28px] border border-black/[0.06] bg-white p-8 md:min-h-[340px] md:p-12">
+      <div className="flex items-start justify-between gap-4">
+        {item.mark ? (
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-warm ring-1 ring-black/5">
+            <Image src={item.mark.src} alt="" width={item.mark.width} height={item.mark.height} className="h-6 w-auto" />
+          </span>
+        ) : (
+          <span />
+        )}
+        <span className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-ink-soft">Coming soon</span>
+      </div>
+      <div className="mt-auto pt-16">
+        <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-soft">{item.category}</p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">{item.name}</h2>
+        <p className="mt-4 max-w-sm text-pretty text-[15px] leading-relaxed text-ink-soft md:text-base">{item.summary}</p>
       </div>
     </div>
   );
@@ -218,33 +228,6 @@ export function ChurchLogos() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-export function AppsTeaser() {
-  return (
-    <section className="bg-warm py-24 md:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 md:grid-cols-2 md:px-8">
-        <Reveal>
-          <h2 className="text-balance text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-            On the web, on your phone and on your computer.
-          </h2>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
-            Sign in to Sermfy CMS on the web, download Sermfy Members, Sermfy Go, Sermfy Remote and Sermfy
-            Camera for Android, and install Sermfy Stream and Sermfy Presenter on your computer.
-          </p>
-          <Link
-            href="/apps"
-            className="mt-8 inline-flex rounded-full bg-ink px-6 py-2.5 text-[15px] font-medium text-white hover:opacity-90"
-          >
-            See all apps
-          </Link>
-        </Reveal>
-        <Reveal delay={80}>
-          <AppIconGrid />
-        </Reveal>
       </div>
     </section>
   );
@@ -299,21 +282,205 @@ export function AppIconGrid({ linked = false }: { linked?: boolean }) {
   );
 }
 
-export function AboutBlock() {
+/** How the products connect. Each line is something the apps do today. */
+const CONNECTIONS = [
+  {
+    title: "Sermfy CMS on every phone",
+    text: "Staff run the church from the Sermfy Admin app, and members get their own Sermfy Members app.",
+  },
+  {
+    title: "Presenter into Stream",
+    text: "Scripture, lyrics and lower thirds from Sermfy Presenter go straight into Sermfy Stream over NDI.",
+  },
+  {
+    title: "Phones as cameras and remotes",
+    text: "Sermfy Camera turns a phone into a wireless camera for Stream. Sermfy Remote controls Stream and Presenter.",
+  },
+  {
+    title: "From the pulpit to Sermfy Go",
+    text: "Publish sermons and podcasts with Creator Studio, and people listen on the web or the Android app.",
+  },
+];
+
+export function Ecosystem() {
   return (
-    <section className="bg-white py-24 md:py-28">
-      <Reveal className="mx-auto max-w-3xl px-4 text-center md:px-8">
-        <h2 className="text-balance text-3xl font-semibold tracking-[-0.03em] md:text-4xl">About Sermfy</h2>
-        <p className="mt-5 text-pretty text-lg leading-relaxed text-ink-soft">
-          Sermfy builds software for churches, ministries and organisations: Sermfy CMS for church
-          administration, Sermfy Stream and Sermfy Presenter for live services and events, and Sermfy Go for
-          podcasts.
-        </p>
-        <Link href="/about" className="mt-6 inline-flex items-center gap-1 font-medium text-sermfy-green hover:underline">
-          More about Sermfy
-          <ArrowRight aria-hidden className="size-4" />
-        </Link>
-      </Reveal>
+    <section className="border-t border-black/[0.06] bg-white py-24 md:py-32">
+      <div className="mx-auto grid max-w-7xl gap-14 px-4 md:px-8 lg:grid-cols-12 lg:gap-10">
+        <Reveal className="lg:col-span-5">
+          <SectionLabel>The Sermfy ecosystem</SectionLabel>
+          <h2 className="mt-4 max-w-md text-balance text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
+            Products that work together.
+          </h2>
+          <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-ink-soft">
+            Sermfy builds software for churches, ministries and organisations, on the web, on phones and on
+            computers.
+          </p>
+          <ul className="mt-9 flex flex-wrap gap-2.5">
+            {APP_ICONS.map((a) => (
+              <li key={a.label}>
+                <span
+                  title={a.label}
+                  className={`flex size-11 items-center justify-center overflow-hidden rounded-[22%] ring-1 ring-black/5 ${a.tile ?? ""}`}
+                >
+                  <Image src={a.src} alt={a.label} width={88} height={88} className={a.full ? "size-full object-cover" : "h-[45%] w-auto"} />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/apps" className="rounded-full bg-ink px-6 py-2.5 text-[15px] font-medium text-white transition-opacity hover:opacity-90">
+              See all apps
+            </Link>
+            <Link href="/about" className="group inline-flex items-center gap-1 text-[15px] font-medium">
+              More about Sermfy
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </Reveal>
+        <Reveal delay={80} className="lg:col-span-7">
+          <ul className="divide-y divide-black/[0.06] border-y border-black/[0.06]">
+            {CONNECTIONS.map((c, i) => (
+              <li key={c.title} className="grid gap-2 py-7 sm:grid-cols-[3rem_1fr] md:py-8">
+                <span className="text-sm font-medium tabular-nums text-sermfy-green">0{i + 1}</span>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight">{c.title}</h3>
+                  <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-ink-soft">{c.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
     </section>
+  );
+}
+
+const REASONS = [
+  {
+    title: "Made for how churches work",
+    text: "Branches, services, follow-up teams, tithes and offerings are part of Sermfy CMS from the start.",
+  },
+  {
+    title: "Ready when the internet is not",
+    text: "Bible lookup in Presenter works offline, and the Admin app keeps taking attendance without a connection.",
+  },
+  {
+    title: "Reach your people",
+    text: "SMS with your own sender ID, announcements, automatic messages and follow-up for absent members.",
+  },
+  {
+    title: "Everywhere your team is",
+    text: "Sermfy CMS on the web, apps on Android phones, and Stream and Presenter on Windows and Mac.",
+  },
+];
+
+export function WhySermfy() {
+  return (
+    <section className="bg-mist py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <Reveal>
+          <SectionLabel>Why Sermfy</SectionLabel>
+          <h2 className="mt-4 max-w-2xl text-balance text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
+            Built around the work, not around a demo.
+          </h2>
+        </Reveal>
+        <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {REASONS.map((r, i) => (
+            <Reveal key={r.title} delay={i * 60}>
+              <div className="border-t border-black/10 pt-6">
+                <h3 className="text-lg font-semibold tracking-tight">{r.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{r.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Real words from real customers only. Hidden on the live site while TESTIMONIALS is empty; in
+ * development a dashed box marks where the stories will go.
+ */
+export function CustomerStories() {
+  if (TESTIMONIALS.length === 0 && process.env.NODE_ENV === "production") return null;
+  return (
+    <section className="border-t border-black/[0.06] bg-white py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <Reveal>
+          <SectionLabel>Customer stories</SectionLabel>
+          <h2 className="mt-4 max-w-2xl text-balance text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
+            In their own words.
+          </h2>
+        </Reveal>
+        {TESTIMONIALS.length === 0 ? (
+          <p className="mt-12 rounded-2xl border border-dashed border-black/15 px-6 py-12 text-center text-sm text-ink-soft">
+            Customer stories go here once customers agree to be quoted (lib/site.ts TESTIMONIALS). Hidden on the
+            live site until then.
+          </p>
+        ) : (
+          <div className="mt-14 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+            {TESTIMONIALS.map((t, i) => (
+              <Reveal key={t.name} delay={i * 60} className="h-full">
+                <figure className="flex h-full flex-col rounded-[28px] border border-black/[0.06] bg-mist p-8 md:p-10">
+                  <blockquote className="text-pretty text-lg leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
+                  <figcaption className="mt-auto pt-8 text-sm">
+                    <span className="block font-semibold">{t.name}</span>
+                    <span className="text-ink-soft">
+                      {t.role}, {t.organisation}
+                    </span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function ClosingCta() {
+  return (
+    <section className="bg-mist pb-24 pt-4 md:pb-32">
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <Reveal>
+          <div className="rounded-[28px] bg-ink px-8 py-16 text-center text-white md:px-12 md:py-24">
+            <h2 className="mx-auto max-w-2xl text-balance text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
+              Start with Sermfy CMS today.
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-pretty text-lg leading-relaxed text-on-dark-soft">
+              Create an account for your church, then add the apps your team needs.
+            </p>
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href={LINKS.cmsSignUp}
+                {...newTab(LINKS.cmsSignUp)}
+                className="rounded-full bg-sermfy-green px-7 py-3 text-[15px] font-medium text-white transition-colors hover:bg-sermfy-green-dark"
+              >
+                Create an account
+              </a>
+              <Link
+                href="/support"
+                className="group inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-[15px] font-medium text-white"
+              >
+                Talk to us
+                <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
+      <span aria-hidden className="size-1.5 rounded-full bg-sermfy-green" />
+      {children}
+    </p>
   );
 }
