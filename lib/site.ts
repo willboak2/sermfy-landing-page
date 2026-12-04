@@ -109,8 +109,18 @@ export const SCREENS = {
     width: 1600,
     height: 720,
   },
-  memberPortal: { src: null, alt: "Sermfy Members app", width: 1170, height: 2532 },
-  adminApp: { src: null, alt: "Sermfy Admin app", width: 1170, height: 2532 },
+  memberPortal: {
+    src: "/screens/member-phone-home.webp",
+    alt: "Sermfy Members on a phone: check in with a QR code and the Church Feed",
+    width: 1080,
+    height: 2104,
+  },
+  adminApp: {
+    src: "/screens/admin-phone-finance.webp",
+    alt: "Sermfy Admin on a phone: the Finance Overview",
+    width: 1080,
+    height: 2122,
+  },
 } satisfies Record<string, Screen>;
 
 export type ProductSlug = "cms" | "stream" | "presenter" | "go";

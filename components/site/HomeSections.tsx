@@ -18,16 +18,20 @@ export function ProductCatalogue() {
   return (
     <section id="products" className="scroll-mt-16 bg-mist">
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-10 md:px-8 md:pb-32 md:pt-14">
-        <p className="flex animate-rise items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
-          <span aria-hidden className="size-1.5 rounded-full bg-sermfy-green" />
+        <p className="animate-rise text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
           Our Products
         </p>
         <h1 className="sr-only">Sermfy products</h1>
 
-        <div className="mt-6 grid gap-4 md:gap-5 lg:grid-cols-12">
+        <div className="mt-5 grid gap-3 md:mt-6 md:gap-5 lg:grid-cols-12">
           <div className="animate-rise lg:col-span-12" style={{ animationDelay: "60ms" }}>
             <CmsPanel product={byslug("cms")} />
           </div>
+          {PHONE_APPS.map((a, i) => (
+            <Reveal key={a.id} delay={i * 80} className="lg:col-span-6">
+              <PhoneAppPanel app={a} />
+            </Reveal>
+          ))}
           <Reveal className="lg:col-span-12">
             <PresenterPanel product={byslug("presenter")} />
           </Reveal>
@@ -64,13 +68,13 @@ function PanelText({ product, dark = false, className = "" }: { product: Product
     <div className={className}>
       <ProductTile product={product} small />
       <p
-        className={`mt-6 text-[13px] font-semibold uppercase tracking-[0.12em] ${dark ? "" : "text-ink-soft"}`}
+        className={`mt-4 text-xs font-semibold uppercase tracking-[0.12em] md:mt-6 md:text-[13px] ${dark ? "" : "text-ink-soft"}`}
         style={{ color: dark ? product.accent : undefined }}
       >
         {product.category}
       </p>
-      <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">{product.name}</h2>
-      <p className={`mt-4 max-w-md text-pretty text-[15px] leading-relaxed md:text-base ${dark ? "text-on-dark-soft" : "text-ink-soft"}`}>
+      <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.03em] md:mt-2 md:text-4xl">{product.name}</h2>
+      <p className={`mt-2.5 max-w-md md:mt-4 text-pretty text-[15px] leading-relaxed md:text-base ${dark ? "text-on-dark-soft" : "text-ink-soft"}`}>
         {product.intro}
       </p>
       <ExploreProduct dark={dark} />
@@ -80,7 +84,7 @@ function PanelText({ product, dark = false, className = "" }: { product: Product
 
 function ExploreProduct({ dark = false }: { dark?: boolean }) {
   return (
-    <span className={`mt-7 inline-flex items-center gap-2 text-[15px] font-medium ${dark ? "text-white" : "text-ink"}`}>
+    <span className={`mt-4 inline-flex items-center gap-2 text-[15px] font-medium md:mt-7 ${dark ? "text-white" : "text-ink"}`}>
       Explore Product
       <span
         aria-hidden
@@ -99,8 +103,8 @@ function CmsPanel({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug}`} className={panelClass(false)}>
       <div className="grid items-center lg:grid-cols-12">
-        <PanelText product={product} className="p-8 md:p-12 lg:col-span-4 lg:py-16 lg:pr-4" />
-        <div className="pl-8 md:pl-12 lg:col-span-8 lg:pl-0 lg:pt-14">
+        <PanelText product={product} className="p-6 md:p-12 lg:col-span-4 lg:py-16 lg:pr-4" />
+        <div className="h-48 overflow-hidden pl-6 sm:h-auto sm:overflow-visible md:pl-12 lg:col-span-8 lg:pl-0 lg:pt-14">
           <div className={`-mb-6 w-[118%] md:-mb-10 lg:w-[112%] ${LIFT}`}>
             <BrowserFrame url="cms.sermfy.com">
               <Shot screen={product.hero} mark={product.mark.src} sizes="(min-width: 1024px) 900px, 110vw" preload />
@@ -117,8 +121,8 @@ function PresenterPanel({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug}`} className={panelClass(false)}>
       <div className="grid items-center lg:grid-cols-12">
-        <PanelText product={product} className="p-8 md:p-12 lg:order-last lg:col-span-4 lg:py-16 lg:pl-4" />
-        <div className="m-3 rounded-[20px] bg-presenter/[0.07] px-6 pb-8 pt-10 md:m-4 md:px-14 md:pb-12 md:pt-16 lg:col-span-8">
+        <PanelText product={product} className="p-6 md:p-12 lg:order-last lg:col-span-4 lg:py-16 lg:pl-4" />
+        <div className="m-2 rounded-[20px] bg-presenter/[0.07] px-4 pb-5 pt-6 md:m-4 md:px-14 md:pb-12 md:pt-16 lg:col-span-8">
           <div className={LIFT}>
             <LaptopFrame>
               <Shot screen={product.hero} mark={product.mark.src} sizes="(min-width: 1024px) 720px, 100vw" />
@@ -134,22 +138,22 @@ function PresenterPanel({ product }: { product: Product }) {
 function StreamPanel({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug}`} className={panelClass(true)}>
-      <div className="grid gap-x-12 p-8 md:grid-cols-2 md:p-12 md:pb-0">
+      <div className="grid gap-x-12 p-6 pb-0 md:grid-cols-2 md:p-12 md:pb-0">
         <div>
           <ProductTile product={product} small />
-          <p className="mt-6 text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: product.accent }}>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] md:mt-6 md:text-[13px]" style={{ color: product.accent }}>
             {product.category}
           </p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">{product.name}</h2>
+          <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.03em] md:mt-2 md:text-4xl">{product.name}</h2>
         </div>
         <div className="md:self-end">
-          <p className="mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-on-dark-soft md:mt-0 md:text-base">
+          <p className="mt-2.5 max-w-md text-pretty text-[15px] leading-relaxed text-on-dark-soft md:mt-0 md:text-base">
             {product.intro}
           </p>
           <ExploreProduct dark />
         </div>
       </div>
-      <div className="px-4 pt-4 md:px-12 md:pt-12">
+      <div className="px-4 pt-6 md:px-12 md:pt-12">
         <div className={`-mb-4 overflow-hidden rounded-t-xl border border-b-0 border-white/10 md:-mb-6 ${LIFT}`}>
           <Shot screen={product.hero} mark={product.mark.src} sizes="(min-width: 1280px) 1180px, 100vw" dark />
         </div>
@@ -163,8 +167,8 @@ function GoPanel({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug}`} className={panelClass(true)}>
       <div className="grid items-center lg:grid-cols-12">
-        <PanelText product={product} dark className="p-8 md:p-12 lg:col-span-4 lg:py-16 lg:pr-4" />
-        <div className="px-6 pb-8 md:px-12 md:pb-12 lg:col-span-8 lg:py-12 lg:pl-0">
+        <PanelText product={product} dark className="p-6 md:p-12 lg:col-span-4 lg:py-16 lg:pr-4" />
+        <div className="px-4 pb-5 md:px-12 md:pb-12 lg:col-span-8 lg:py-12 lg:pl-0">
           <div className={`relative pb-6 ${LIFT}`}>
             <div className="w-[88%]">
               <BrowserFrame url="go.sermfy.com" dark>
@@ -183,10 +187,74 @@ function GoPanel({ product }: { product: Product }) {
   );
 }
 
+/** Sermfy CMS's two phone apps, each on the Apps page. Real screenshots from the apps. */
+const PHONE_APPS = [
+  {
+    id: "sermfy-admin",
+    name: "Sermfy Admin",
+    category: "Sermfy CMS for church staff",
+    summary: "Members, groups, attendance and finance on your phone. Sign in with your Sermfy CMS login.",
+    icon: "/brand/admin-icon.png",
+    screen: "adminApp",
+    screenBg: "#3388f2",
+    dark: false,
+  },
+  {
+    id: "sermfy-members",
+    name: "Sermfy Members",
+    category: "The app for church members",
+    summary: "Check in with a QR code, follow the Church Feed, join groups, watch and give.",
+    icon: "/brand/member-icon.png",
+    screen: "memberPortal",
+    screenBg: "#2448a6",
+    dark: true,
+  },
+] as const;
+
+/** A phone app: text on the left, the phone rising from the bottom edge on the right. */
+function PhoneAppPanel({ app }: { app: (typeof PHONE_APPS)[number] }) {
+  return (
+    <Link href={`/apps#${app.id}`} className={panelClass(app.dark)}>
+      <div className="grid h-full sm:grid-cols-[1fr_34%] sm:gap-6">
+        <div className="flex flex-col p-6 sm:pr-0 md:p-12 md:pr-0">
+          <Image src={app.icon} alt="" width={88} height={88} className="size-11 rounded-xl" />
+          <p
+            className={`mt-4 text-xs font-semibold uppercase tracking-[0.12em] md:mt-6 md:text-[13px] ${app.dark ? "text-on-dark-soft" : "text-ink-soft"}`}
+          >
+            {app.category}
+          </p>
+          <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.03em] md:mt-2 md:text-4xl">{app.name}</h2>
+          <p className={`mt-2.5 text-pretty md:mt-4 text-[15px] leading-relaxed md:text-base ${app.dark ? "text-on-dark-soft" : "text-ink-soft"}`}>
+            {app.summary}
+          </p>
+          <span className={`mt-auto inline-flex items-center gap-2 pt-4 text-[15px] md:pt-7 font-medium ${app.dark ? "text-white" : "text-ink"}`}>
+            Get the app
+            <span
+              aria-hidden
+              className={`flex size-7 items-center justify-center rounded-full transition-colors duration-300 ${
+                app.dark ? "bg-white/10 group-hover:bg-white group-hover:text-ink" : "bg-black/[0.05] group-hover:bg-sermfy-green group-hover:text-white"
+              }`}
+            >
+              <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </span>
+          </span>
+        </div>
+        <div className="relative h-52 sm:h-auto sm:pr-6 sm:pt-10 md:pr-12 md:pt-12">
+          <div className={`absolute inset-x-0 top-0 mx-auto w-[52%] max-w-[220px] sm:top-10 sm:w-auto sm:max-w-none sm:pr-6 md:top-12 md:pr-12 ${LIFT}`}>
+            <PhoneFrame screenBg={app.screenBg}>
+              <Shot screen={app.screen} sizes="260px" dark={app.dark} />
+            </PhoneFrame>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 /** A product on the way: name, what it is and "Coming soon". No link and no screenshot yet. */
 function UpcomingPanel({ item }: { item: (typeof UPCOMING)[number] }) {
   return (
-    <div className="relative flex h-full min-h-[260px] flex-col overflow-hidden rounded-[28px] border border-black/[0.06] bg-white p-8 md:min-h-[300px] md:p-12">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-[28px] border border-black/[0.06] bg-white p-6 md:min-h-[300px] md:p-12">
       <div className="flex items-start justify-between gap-4">
         {item.mark ? (
           <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-warm ring-1 ring-black/5">
@@ -197,10 +265,10 @@ function UpcomingPanel({ item }: { item: (typeof UPCOMING)[number] }) {
         )}
         <span className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium text-ink-soft">Coming soon</span>
       </div>
-      <div className="mt-auto pt-16">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-soft">{item.category}</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-4xl">{item.name}</h2>
-        <p className="mt-4 max-w-sm text-pretty text-[15px] leading-relaxed text-ink-soft md:text-base">{item.summary}</p>
+      <div className="mt-auto pt-6 md:pt-16">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft md:text-[13px]">{item.category}</p>
+        <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.03em] md:mt-2 md:text-4xl">{item.name}</h2>
+        <p className="mt-2.5 max-w-sm md:mt-4 text-pretty text-[15px] leading-relaxed text-ink-soft md:text-base">{item.summary}</p>
       </div>
     </div>
   );
@@ -478,8 +546,7 @@ export function ClosingCta() {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
-      <span aria-hidden className="size-1.5 rounded-full bg-sermfy-green" />
+    <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
       {children}
     </p>
   );

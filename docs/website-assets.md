@@ -16,6 +16,7 @@ shows only the product mark until a real screenshot is added.
 | `public/screens/cms-*.webp` (dashboard, members, attendance, finance, follow-up) | Sermfy CMS | local CMS on DEV, "Sermfy Demo Church" (made-up people, login demo.admin@sermfy.test), 2026-11-10 |
 
 | `public/screens/stream-production.webp` | Sermfy Stream production window (Preview, Live Output, inputs, audio) | owner's own capture, 2026-12-04 |
+| `public/screens/admin-phone-finance.webp`, `member-phone-home.webp` | Admin app Finance Overview; Members app home | owner's phone captures, 2026-12-04 (phone status and button bars cropped off; the site draws its own) |
 
 ## Screenshots still missing
 
@@ -23,7 +24,6 @@ shows only the product mark until a real screenshot is added.
 |---|---|---|
 | `streamMultiview` | Stream multiview during a real production | Best captured on the church PC during a service. |
 | `creatorStudio` | Creator Studio | Needs a creator login. |
-| `memberPortal`, `adminApp` | Member and Admin apps on a phone | Not captured yet (emulator). |
 
 The Presenter shots are 1400 px wide (1× scale). A 2× recapture would look sharper on high
 resolution screens.
