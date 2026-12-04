@@ -383,7 +383,7 @@ export const PRODUCTS: Product[] = [
 
 /**
  * Products on the way, shown on the homepage as "Coming soon" with no link and no screenshot
- * (Sermfy Pulse has no app yet; Evventry is not open to the public yet).
+ * (Evventry is not open to the public yet).
  */
 export const UPCOMING: {
   id: string;
@@ -392,12 +392,6 @@ export const UPCOMING: {
   summary: string;
   mark?: { src: string; width: number; height: number };
 }[] = [
-  {
-    id: "pulse",
-    name: "Sermfy Pulse",
-    category: "Kinetic Lyrics and Motion Graphics",
-    summary: "Lyrics that move with the song, and motion graphics that follow the beat.",
-  },
   {
     id: "evventry",
     name: "Evventry",

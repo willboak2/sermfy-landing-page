@@ -35,7 +35,7 @@ export function ProductCatalogue() {
             <StreamPanel product={byslug("stream")} />
           </Reveal>
           {UPCOMING.map((u, i) => (
-            <Reveal key={u.id} delay={i * 80} className="lg:col-span-6">
+            <Reveal key={u.id} delay={i * 80} className={UPCOMING.length === 1 ? "lg:col-span-12" : "lg:col-span-6"}>
               <UpcomingPanel item={u} />
             </Reveal>
           ))}
@@ -186,7 +186,7 @@ function GoPanel({ product }: { product: Product }) {
 /** A product on the way: name, what it is and "Coming soon". No link and no screenshot yet. */
 function UpcomingPanel({ item }: { item: (typeof UPCOMING)[number] }) {
   return (
-    <div className="relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-[28px] border border-black/[0.06] bg-white p-8 md:min-h-[340px] md:p-12">
+    <div className="relative flex h-full min-h-[260px] flex-col overflow-hidden rounded-[28px] border border-black/[0.06] bg-white p-8 md:min-h-[300px] md:p-12">
       <div className="flex items-start justify-between gap-4">
         {item.mark ? (
           <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-warm ring-1 ring-black/5">

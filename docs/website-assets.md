@@ -91,7 +91,7 @@ When a new build goes up, update the version and size in `lib/site.ts` (and in s
 
 ## Homepage catalogue (2026-12-04)
 
-- Sermfy Pulse and Evventry show as "Coming soon" with no link and no screenshot (`UPCOMING` in
-  lib/site.ts). Pulse has no app yet; Evventry's mark is copied from the evventry repo.
+- Evventry shows as "Coming soon" with no link and no screenshot (`UPCOMING` in lib/site.ts); its
+  mark is copied from the evventry repo. Sermfy Pulse is left off (owner, 2026-12-04).
 - Customer stories (`TESTIMONIALS` in lib/site.ts) are empty, so the section is hidden on the live
   site. Add only real quotes, with each customer's permission.
