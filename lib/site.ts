@@ -18,19 +18,17 @@ export const LINKS = {
   creator: "https://creator.sermfy.com",
   members: "https://members.sermfy.com",
   /**
-   * Admin, Go, Presenter, Camera and Remote files are in Cloudflare R2 (sermfy-media bucket, downloads/),
-   * which doesn't charge per download.
+   * Every download goes through Studio's /download/<app> link, which counts it (Studio staff area >
+   * Downloads) and sends the person on to the file in Cloudflare R2 (Members: the Neon bucket for now).
    */
-  membersAndroid: "https://members.sermfy.com/download/android",
-  adminAndroid: "https://media.smartblogz.com/downloads/admin/latest/Sermfy-Admin.apk",
-  goAndroid: "https://media.smartblogz.com/downloads/go/latest/Sermfy-Go.apk",
-  remoteAndroid: "https://media.smartblogz.com/downloads/remote/latest/Sermfy-Remote.apk",
+  membersAndroid: "https://studio.sermfy.com/download/members",
+  adminAndroid: "https://studio.sermfy.com/download/admin",
+  goAndroid: "https://studio.sermfy.com/download/go",
+  remoteAndroid: "https://studio.sermfy.com/download/remote",
   remotePrivacy: "/privacy/sermfy-remote",
-  cameraAndroid: "https://media.smartblogz.com/downloads/camera/latest/Sermfy-Camera.apk",
+  cameraAndroid: "https://studio.sermfy.com/download/camera",
   cameraPrivacy: "/privacy/sermfy-camera",
-  /** Same file Studio's /download/presenter serves once "presenter" is in its DOWNLOADS_PRODUCTS. */
-  presenterWindows:
-    "https://media.smartblogz.com/downloads/presenter/latest/Sermfy-Presenter-Setup.exe",
+  presenterWindows: "https://studio.sermfy.com/download/presenter",
   help: "https://help.sermfy.com",
   email: "mailto:support@mail.sermfy.com",
 } as const;
