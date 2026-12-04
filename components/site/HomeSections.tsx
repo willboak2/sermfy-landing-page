@@ -23,7 +23,7 @@ export function ProductCatalogue() {
         </p>
         <h1 className="sr-only">Sermfy products</h1>
 
-        <div className="mt-5 grid gap-3 md:mt-6 md:gap-5 lg:grid-cols-12">
+        <div className="mt-5 grid gap-6 md:mt-6 md:gap-5 lg:grid-cols-12">
           <div className="animate-rise lg:col-span-12" style={{ animationDelay: "60ms" }}>
             <CmsPanel product={byslug("cms")} />
           </div>
