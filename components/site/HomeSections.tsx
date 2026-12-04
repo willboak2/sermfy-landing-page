@@ -192,8 +192,8 @@ const PHONE_APPS = [
   {
     id: "sermfy-admin",
     name: "Sermfy Admin",
-    category: "Sermfy CMS for church staff",
-    summary: "Members, groups, attendance and finance on the go.",
+    category: "Mobile app for church staff",
+    summary: "Membership, groups, attendance and finance on mobile.",
     icon: "/brand/admin-icon.png",
     screen: "adminApp",
     screenBg: "#3388f2",
@@ -202,8 +202,8 @@ const PHONE_APPS = [
   {
     id: "sermfy-members",
     name: "Sermfy Members",
-    category: "The app for church members",
-    summary: "Check in, follow the Church Feed and give.",
+    category: "Mobile app for church members",
+    summary: "Attendance check-in, church updates and giving.",
     icon: "/brand/member-icon.png",
     screen: "memberPortal",
     screenBg: "#2448a6",
@@ -228,7 +228,7 @@ function PhoneAppPanel({ app }: { app: (typeof PHONE_APPS)[number] }) {
             {app.summary}
           </p>
           <span className={`mt-auto inline-flex items-center gap-2 pt-4 text-[15px] md:pt-7 font-medium ${app.dark ? "text-white" : "text-ink"}`}>
-            Get the app
+            Explore App
             <span
               aria-hidden
               className={`flex size-7 items-center justify-center rounded-full transition-colors duration-300 ${
@@ -353,20 +353,20 @@ export function AppIconGrid({ linked = false }: { linked?: boolean }) {
 /** How the products connect. Each line is something the apps do today. */
 const CONNECTIONS = [
   {
-    title: "Sermfy CMS on every phone",
-    text: "Staff run the church from the Sermfy Admin app, and members get their own Sermfy Members app.",
+    title: "Sermfy CMS on mobile",
+    text: "Church staff work from the Sermfy Admin app, and members use the Sermfy Members app.",
   },
   {
-    title: "Presenter into Stream",
-    text: "Scripture, lyrics and lower thirds from Sermfy Presenter go straight into Sermfy Stream over NDI.",
+    title: "Presenter and Stream integration",
+    text: "Sermfy Presenter sends scripture, lyrics and lower thirds to Sermfy Stream over NDI.",
   },
   {
-    title: "Phones as cameras and remotes",
-    text: "Sermfy Camera turns a phone into a wireless camera for Stream. Sermfy Remote controls Stream and Presenter.",
+    title: "Mobile cameras and remote control",
+    text: "Sermfy Camera turns an Android phone into a wireless camera for Sermfy Stream, and Sermfy Remote controls Stream and Presenter.",
   },
   {
-    title: "From the pulpit to Sermfy Go",
-    text: "Publish sermons and podcasts with Creator Studio, and people listen on the web or the Android app.",
+    title: "Publishing to Sermfy Go",
+    text: "Creator Studio publishes sermons and podcasts to Sermfy Go, available on the web and on Android.",
   },
 ];
 
@@ -377,11 +377,11 @@ export function Ecosystem() {
         <Reveal className="lg:col-span-5">
           <SectionLabel>The Sermfy ecosystem</SectionLabel>
           <h2 className="mt-4 max-w-md text-balance text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-            Products that work together.
+            An integrated suite of products.
           </h2>
           <p className="mt-5 max-w-md text-pretty text-lg leading-relaxed text-ink-soft">
-            Sermfy builds software for churches, ministries and organisations, on the web, on phones and on
-            computers.
+            Sermfy builds software for churches, ministries and organisations, available on the web, on
+            mobile devices and on desktop computers.
           </p>
           <ul className="mt-9 flex flex-wrap gap-2.5">
             {APP_ICONS.map((a) => (
@@ -425,20 +425,20 @@ export function Ecosystem() {
 
 const REASONS = [
   {
-    title: "Made for how churches work",
-    text: "Branches, services, follow-up teams, tithes and offerings are part of Sermfy CMS from the start.",
+    title: "Designed for church operations",
+    text: "Branches, services, follow-up teams, tithes and offerings are built into Sermfy CMS.",
   },
   {
-    title: "Ready when the internet is not",
-    text: "Bible lookup in Presenter works offline, and the Admin app keeps taking attendance without a connection.",
+    title: "Reliable without internet access",
+    text: "Bible lookup in Sermfy Presenter works offline, and the Admin app records attendance without a connection.",
   },
   {
-    title: "Reach your people",
-    text: "SMS with your own sender ID, announcements, automatic messages and follow-up for absent members.",
+    title: "Direct communication",
+    text: "SMS with your own sender ID, announcements, automated messages and follow-up for absent members.",
   },
   {
-    title: "Everywhere your team is",
-    text: "Sermfy CMS on the web, apps on Android phones, and Stream and Presenter on Windows and Mac.",
+    title: "Available on every platform",
+    text: "Sermfy CMS on the web, mobile apps on Android, and Sermfy Stream and Sermfy Presenter on Windows and Mac.",
   },
 ];
 
@@ -449,7 +449,7 @@ export function WhySermfy() {
         <Reveal>
           <SectionLabel>Why Sermfy</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-balance text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-            Built around the work, not around a demo.
+            Software designed for the way churches operate.
           </h2>
         </Reveal>
         <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -479,7 +479,7 @@ export function CustomerStories() {
         <Reveal>
           <SectionLabel>Customer stories</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-balance text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-            In their own words.
+            What our customers say.
           </h2>
         </Reveal>
         {TESTIMONIALS.length === 0 ? (
@@ -516,10 +516,10 @@ export function ClosingCta() {
         <Reveal>
           <div className="rounded-[28px] bg-ink px-8 py-16 text-center text-white md:px-12 md:py-24">
             <h2 className="mx-auto max-w-2xl text-balance text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-              Start with Sermfy CMS today.
+              Get started with Sermfy CMS.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-pretty text-lg leading-relaxed text-on-dark-soft">
-              Create an account for your church, then add the apps your team needs.
+              Create an account for your church, then add the applications your team requires.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
@@ -533,7 +533,7 @@ export function ClosingCta() {
                 href="/support"
                 className="group inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-[15px] font-medium text-white"
               >
-                Talk to us
+                Contact us
                 <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
