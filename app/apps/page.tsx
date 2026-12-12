@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: "Apps",
   description: "Every Sermfy app for the web, phones and computers, and how to get each one.",
   alternates: { canonical: "/apps" },
+  openGraph: {
+    type: "website",
+    siteName: "Sermfy",
+    title: "Sermfy apps",
+    description: "Every Sermfy app for the web, phones and computers, and how to get each one.",
+    url: "/apps",
+  },
 };
 
 const STATUS_STYLE: Record<App["status"], string> = {

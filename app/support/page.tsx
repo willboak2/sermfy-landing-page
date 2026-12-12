@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   title: "Support",
   description: "Get help with Sermfy CMS, Sermfy Stream, Sermfy Presenter and Sermfy Go.",
   alternates: { canonical: "/support" },
+  openGraph: {
+    type: "website",
+    siteName: "Sermfy",
+    title: "Sermfy support",
+    description: "Get help with Sermfy CMS, Sermfy Stream, Sermfy Presenter and Sermfy Go.",
+    url: "/support",
+  },
 };
 
 const OPTIONS = [
