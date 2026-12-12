@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: p.name,
     description: `${p.summary} ${p.intro}`,
     alternates: { canonical: `/products/${p.slug}` },
-    openGraph: { title: p.name, description: p.summary, url: `/products/${p.slug}` },
+    openGraph: { type: "website", siteName: "Sermfy", title: p.name, description: p.summary, url: `/products/${p.slug}` },
   };
 }
 

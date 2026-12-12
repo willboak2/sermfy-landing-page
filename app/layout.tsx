@@ -21,7 +21,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Sermfy",
-    url: "https://www.sermfy.com",
     title: "Sermfy: manage, stream, present and share",
     description: DESCRIPTION,
   },

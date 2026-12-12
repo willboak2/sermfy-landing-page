@@ -8,6 +8,13 @@ export const metadata: Metadata = {
   title: "About",
   description: "Sermfy builds software for churches, ministries and organisations.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    siteName: "Sermfy",
+    title: "About Sermfy",
+    description: "Sermfy builds software for churches, ministries and organisations.",
+    url: "/about",
+  },
 };
 
 export default function AboutPage() {
