@@ -105,7 +105,7 @@ export const SCREENS = {
   },
   cameraOnAir: {
     src: "/screens/camera-phone-on-air.webp",
-    alt: "Sermfy Camera on a phone held sideways: the picture with the ON AIR tally and Sermfy Stream's link readout",
+    alt: "Sermfy Camera on a phone held sideways, filming a church service, with the ON AIR tally and Sermfy Stream's link readout",
     width: 1600,
     height: 720,
   },
