@@ -500,7 +500,7 @@ export const APP_GROUPS: { id: string; title: string; apps: App[] }[] = [
         status: "available",
         statusLabel: "Android download",
         action: { label: "Download for Android", href: LINKS.adminAndroid },
-        note: "Version 0.2.3, about 92 MB",
+        note: "Version 0.2.5, about 92 MB",
         screen: "adminApp",
       },
       {
