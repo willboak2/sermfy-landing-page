@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/marketing/Reveal";
 import { BrowserFrame, LaptopFrame, PhoneFrame, Shot } from "@/components/site/Frames";
 import { ProductTile } from "@/components/site/SiteHeader";
-import { CHURCHES, LINKS, LOGOS_APPROVED, PRODUCTS, TESTIMONIALS, UPCOMING, type Product } from "@/lib/site";
+import { CHURCHES, LINKS, LOGOS_APPROVED, MEMBERS_APP_HIDDEN, PRODUCTS, TESTIMONIALS, UPCOMING, type Product } from "@/lib/site";
 
 const byslug = (s: Product["slug"]) => PRODUCTS.find((p) => p.slug === s)!;
 
@@ -27,9 +27,9 @@ export function ProductCatalogue() {
           <div className="animate-rise lg:col-span-12" style={{ animationDelay: "60ms" }}>
             <CmsPanel product={byslug("cms")} />
           </div>
-          {PHONE_APPS.map((a, i) => (
-            <Reveal key={a.id} delay={i * 80} className="lg:col-span-6">
-              <PhoneAppPanel app={a} />
+          {SHOWN_PHONE_APPS.map((a, i) => (
+            <Reveal key={a.id} delay={i * 80} className={SHOWN_PHONE_APPS.length === 1 ? "lg:col-span-12" : "lg:col-span-6"}>
+              <PhoneAppPanel app={a} wide={SHOWN_PHONE_APPS.length === 1} />
             </Reveal>
           ))}
           <Reveal className="lg:col-span-12">
@@ -211,11 +211,15 @@ const PHONE_APPS = [
   },
 ] as const;
 
+/** The phone apps the site shows: Sermfy Members is left out while MEMBERS_APP_HIDDEN is true. */
+const SHOWN_PHONE_APPS = PHONE_APPS.filter((a) => !(MEMBERS_APP_HIDDEN && a.id === "sermfy-members"));
+
 /** A phone app: text on the left, the phone rising from the bottom edge on the right. */
-function PhoneAppPanel({ app }: { app: (typeof PHONE_APPS)[number] }) {
+function PhoneAppPanel({ app, wide = false }: { app: (typeof PHONE_APPS)[number]; wide?: boolean }) {
   return (
     <Link href={`/apps#${app.id}`} className={panelClass(app.dark)}>
-      <div className="grid h-full sm:grid-cols-[1fr_34%] sm:gap-6">
+      {/* On its own the panel is full width, so the phone takes a smaller share to stay the same size. */}
+      <div className={`grid h-full sm:grid-cols-[1fr_34%] sm:gap-6 ${wide ? "lg:grid-cols-[1fr_18%]" : ""}`}>
         <div className="flex flex-col p-6 sm:pr-0 md:p-12 md:pr-0">
           <Image src={app.icon} alt="" width={88} height={88} className="size-11 rounded-xl" />
           <p
@@ -302,7 +306,7 @@ export function ChurchLogos() {
 }
 
 /** The app icons, in the order the home page shows them. href points at the app's card (or its group, first in it) on /apps. */
-const APP_ICONS: { src: string; label: string; href: string; tile?: string; full?: boolean }[] = [
+const ALL_APP_ICONS: { src: string; label: string; href: string; tile?: string; full?: boolean }[] = [
   { src: "/brand/sermfy-mark.png", label: "CMS", href: "#web", tile: "bg-white" },
   { src: "/brand/admin-icon.png", label: "Admin", href: "#sermfy-admin", full: true },
   { src: "/brand/member-icon.png", label: "Member", href: "#sermfy-members", full: true },
@@ -312,6 +316,8 @@ const APP_ICONS: { src: string; label: string; href: string; tile?: string; full
   { src: "/brand/remote-icon.png", label: "Remote", href: "#sermfy-remote", full: true },
   { src: "/brand/camera-icon.png", label: "Camera", href: "#sermfy-camera", full: true },
 ];
+
+const APP_ICONS = ALL_APP_ICONS.filter((a) => !(MEMBERS_APP_HIDDEN && a.label === "Member"));
 
 /** Icon grid of every app. With linked, each icon jumps to its card on the Apps page. */
 export function AppIconGrid({ linked = false }: { linked?: boolean }) {
@@ -354,7 +360,9 @@ export function AppIconGrid({ linked = false }: { linked?: boolean }) {
 const CONNECTIONS = [
   {
     title: "Sermfy CMS on mobile",
-    text: "Church staff work from the Sermfy Admin app, and members use the Sermfy Members app.",
+    text: MEMBERS_APP_HIDDEN
+      ? "Church staff work from the Sermfy Admin app on their phones."
+      : "Church staff work from the Sermfy Admin app, and members use the Sermfy Members app.",
   },
   {
     title: "Presenter and Stream integration",

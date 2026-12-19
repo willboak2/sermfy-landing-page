@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductTile } from "@/components/site/SiteHeader";
-import { LINKS, PRODUCTS } from "@/lib/site";
+import { CONTACT_PHONE, LINKS, PRODUCTS } from "@/lib/site";
 import { newTab } from "@/lib/links";
 
 export const metadata: Metadata = {
@@ -64,8 +64,12 @@ export default function AboutPage() {
             Email{" "}
             <a href={LINKS.email} {...newTab(LINKS.email)} className="font-medium text-ink underline underline-offset-4">
               support@mail.sermfy.com
-            </a>{" "}
-            or see the{" "}
+            </a>
+            , call or WhatsApp{" "}
+            <a href={LINKS.phone} className="whitespace-nowrap font-medium text-ink underline underline-offset-4">
+              {CONTACT_PHONE.display}
+            </a>
+            , or see the{" "}
             <a href={LINKS.help} {...newTab(LINKS.help)} className="font-medium text-ink underline underline-offset-4">
               Help Center
             </a>

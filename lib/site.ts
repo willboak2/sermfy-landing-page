@@ -31,7 +31,18 @@ export const LINKS = {
   presenterWindows: "https://studio.sermfy.com/download/presenter",
   help: "https://help.sermfy.com",
   email: "mailto:support@mail.sermfy.com",
+  phone: "tel:+233506698846",
+  whatsapp: "https://wa.me/233506698846",
 } as const;
+
+/** Sermfy's phone and WhatsApp number (owner, 2026-12-19). `display` is how the site writes it. */
+export const CONTACT_PHONE = { display: "+233 50 669 8846", e164: "+233506698846" } as const;
+
+/**
+ * The Sermfy Members app is hidden on the site for now (owner, 2026-12-19: "hide it"). Its card,
+ * panel and icon stay in the code: set this to false to show them again.
+ */
+export const MEMBERS_APP_HIDDEN = true;
 
 export const SOCIAL = [
   { label: "YouTube", href: "https://www.youtube.com/@sermfy" },
@@ -445,6 +456,8 @@ export type App = {
   note?: string;
   /** Shown when the web app can be added to a home screen. */
   installable?: boolean;
+  /** Left off the site while true, but kept here so it can come back. */
+  hidden?: boolean;
   screen?: keyof typeof SCREENS;
 };
 
@@ -506,6 +519,7 @@ export const APP_GROUPS: { id: string; title: string; apps: App[] }[] = [
       {
         id: "sermfy-members",
         name: "Sermfy Members",
+        hidden: MEMBERS_APP_HIDDEN,
         icon: { src: "/brand/member-icon.png", width: 256, height: 256, full: true },
         description: "The app for church members. Sign in with your church code.",
         platforms: "Android app. iPhone app coming soon.",
