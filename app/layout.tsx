@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import { SOCIAL } from "@/lib/site";
+import WhatsAppButton from "@/components/site/WhatsAppButton";
+import { CONTACT_PHONE, SOCIAL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -40,6 +41,12 @@ const organizationSchema = {
   logo: "https://www.sermfy.com/brand/sermfy-mark.png",
   description: DESCRIPTION,
   sameAs: SOCIAL.map((s) => s.href),
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: CONTACT_PHONE.e164,
+    email: "support@mail.sermfy.com",
+    contactType: "customer support",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -59,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <WhatsAppButton />
       </body>
     </html>
   );

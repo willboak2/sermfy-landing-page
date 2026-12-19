@@ -1,7 +1,7 @@
 import { newTab } from "@/lib/links";
 import Image from "next/image";
 import Link from "next/link";
-import { LINKS, PRODUCTS, SOCIAL } from "@/lib/site";
+import { CONTACT_PHONE, LINKS, PRODUCTS, SOCIAL } from "@/lib/site";
 
 const COLUMNS = [
   {
@@ -31,6 +31,8 @@ const COLUMNS = [
       { label: "Support", href: "/support" },
       { label: "Help Center", href: LINKS.help },
       { label: "Contact", href: LINKS.email },
+      { label: "Call us", href: LINKS.phone },
+      { label: "WhatsApp", href: LINKS.whatsapp },
     ],
   },
 ];
@@ -47,6 +49,12 @@ export default function SiteFooter() {
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
               Software for churches, ministries and organisations.
+            </p>
+            <p className="mt-3 text-sm text-ink-soft">
+              Call or WhatsApp{" "}
+              <a href={LINKS.phone} className="whitespace-nowrap font-medium text-ink hover:underline">
+                {CONTACT_PHONE.display}
+              </a>
             </p>
             <ul className="mt-6 flex gap-4 text-sm">
               {SOCIAL.map((s) => (
@@ -75,7 +83,7 @@ export default function SiteFooter() {
             ))}
           </div>
         </div>
-        <div className="mt-14 flex flex-col gap-4 border-t border-line pt-6 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-line pt-6 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:pr-20">
           <p>© {new Date().getFullYear()} Sermfy. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-ink">

@@ -1,7 +1,7 @@
 import { newTab } from "@/lib/links";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { LINKS } from "@/lib/site";
+import { CONTACT_PHONE, LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Support",
@@ -30,6 +30,18 @@ const OPTIONS = [
     cta: "Send an email",
   },
   {
+    title: "Call us",
+    text: CONTACT_PHONE.display,
+    href: LINKS.phone,
+    cta: "Call now",
+  },
+  {
+    title: "WhatsApp",
+    text: `Chat with us on ${CONTACT_PHONE.display}`,
+    href: LINKS.whatsapp,
+    cta: "Open WhatsApp",
+  },
+  {
     title: "Downloads",
     text: "Installers for Sermfy Stream and Sermfy Presenter.",
     href: LINKS.downloads,
@@ -45,7 +57,7 @@ export default function SupportPage() {
         <p className="mt-6 max-w-2xl animate-rise text-lg leading-relaxed text-ink-soft md:text-xl">
           How to get help with any Sermfy product.
         </p>
-        <ul className="mt-14 grid gap-4 md:grid-cols-3">
+        <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {OPTIONS.map((o) => (
             <li key={o.title}>
               <a

@@ -58,7 +58,7 @@ export default function AppsPage() {
           <div className="mx-auto max-w-7xl px-4 md:px-8">
             <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">{g.title}</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-2">
-              {g.apps.map((a, i) => (
+              {g.apps.filter((a) => !a.hidden).map((a, i) => (
                 <Reveal key={`${g.id}-${a.name}`} delay={(i % 2) * 60}>
                   <AppCard app={a} light={gi % 2 === 0} />
                 </Reveal>
