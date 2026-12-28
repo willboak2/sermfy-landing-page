@@ -94,7 +94,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <Gallery product={p} />
+      {p.gallery.length > 0 ? <Gallery product={p} /> : null}
 
       {p.slug === "cms" ? <ChurchLogos /> : null}
 

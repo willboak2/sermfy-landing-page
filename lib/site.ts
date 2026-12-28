@@ -29,6 +29,8 @@ export const LINKS = {
   cameraAndroid: "https://studio.sermfy.com/download/camera",
   cameraPrivacy: "/privacy/sermfy-camera",
   presenterWindows: "https://studio.sermfy.com/download/presenter",
+  /** Ladle Data Recovery. Free to download and scan; recovering is paid inside the app (Studio /ladle/unlock). */
+  ladleWindows: "https://studio.sermfy.com/download/ladle",
   help: "https://help.sermfy.com",
   email: "mailto:support@mail.sermfy.com",
   phone: "tel:+233506698846",
@@ -120,6 +122,12 @@ export const SCREENS = {
     width: 1600,
     height: 720,
   },
+  ladleResults: {
+    src: "/screens/ladle-results.webp",
+    alt: "Ladle Data Recovery: deleted photos found on a memory card, with a preview of one of them",
+    width: 1920,
+    height: 1230,
+  },
   memberPortal: {
     src: "/screens/member-phone-home.webp",
     alt: "Sermfy Members on a phone: check in with a QR code and the Church Feed",
@@ -134,7 +142,7 @@ export const SCREENS = {
   },
 } satisfies Record<string, Screen>;
 
-export type ProductSlug = "cms" | "stream" | "presenter" | "go";
+export type ProductSlug = "cms" | "stream" | "presenter" | "go" | "ladle";
 
 export type Product = {
   slug: ProductSlug;
@@ -406,6 +414,66 @@ export const PRODUCTS: Product[] = [
     primary: { label: "Open Sermfy Go", href: LINKS.go },
     secondary: { label: "Creator Studio", href: LINKS.creator },
   },
+  {
+    slug: "ladle",
+    category: "Data Recovery Software",
+    short: "Recover deleted photos, videos and documents from cards and drives.",
+    name: "Ladle Data Recovery",
+    summary: "Recover deleted files from memory cards, USB drives and hard disks.",
+    headline: "Get your lost files back.",
+    intro:
+      "Scan a memory card, USB drive or hard disk and see what can be recovered. Scanning and previews are free. Pay GHS 30 once to recover files on your computer.",
+    mark: { src: "/brand/ladle-icon.png", width: 256, height: 256 },
+    accent: "#19d3bd",
+    theme: "dark",
+    highlights: [
+      "Deleted photos, videos and documents",
+      "Memory cards and drives that were formatted",
+      "Partitions that disappeared",
+      "Previews before you pay",
+      "Never writes to the drive it scans",
+    ],
+    features: [
+      {
+        title: "What it recovers",
+        items: [
+          "Photos, including RAW photos from many cameras",
+          "Videos, music, documents and archives",
+          "File names and folders, where the drive still has them",
+        ],
+      },
+      {
+        title: "When it helps",
+        items: [
+          "Files were deleted by mistake",
+          "A card or drive was quick formatted",
+          "A partition was deleted or is missing",
+        ],
+      },
+      {
+        title: "Where it works",
+        items: [
+          "Memory cards, USB drives and hard disks",
+          "FAT32, exFAT and NTFS",
+          "SSDs often erase deleted files for good, so less can be recovered from them",
+          "The drive Windows runs from cannot be scanned",
+        ],
+      },
+      {
+        title: "Price",
+        items: [
+          "Free to download, scan and preview",
+          "GHS 30 to recover, paid once for each computer",
+          "Pay by Mobile Money or card",
+        ],
+      },
+    ],
+    hero: "ladleResults",
+    gallery: [],
+    frame: "monitor",
+    platforms: "Windows 10 and 11. Free to scan, GHS 30 to recover.",
+    primary: { label: "Download for Windows", href: LINKS.ladleWindows },
+  },
 ];
 
 /**
@@ -598,6 +666,19 @@ export const APP_GROUPS: { id: string; title: string; apps: App[] }[] = [
         secondary: { label: "See Presenter", href: "/products/presenter" },
         note: "Version 0.2.5",
         screen: "presenterScripture",
+      },
+      {
+        name: "Ladle Data Recovery",
+        icon: { src: "/brand/ladle-icon.png", width: 256, height: 256, full: true },
+        description: "Recover deleted files from memory cards, USB drives and hard disks.",
+        platforms: "Windows 10 and 11",
+        id: "ladle",
+        status: "available",
+        statusLabel: "Available",
+        action: { label: "Download for Windows", href: LINKS.ladleWindows },
+        secondary: { label: "See Ladle", href: "/products/ladle" },
+        note: "Version 0.3.0, about 164 MB. Free to scan, GHS 30 to recover.",
+        screen: "ladleResults",
       },
     ],
   },

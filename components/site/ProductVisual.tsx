@@ -6,6 +6,7 @@ const URLS: Record<Product["slug"], string> = {
   stream: "",
   presenter: "",
   go: "go.sermfy.com",
+  ladle: "",
 };
 
 /** A product's screenshot inside the device it runs on. */

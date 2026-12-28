@@ -46,6 +46,9 @@ export function ProductCatalogue() {
           <Reveal className="lg:col-span-12">
             <GoPanel product={byslug("go")} />
           </Reveal>
+          <Reveal className="lg:col-span-12">
+            <StreamPanel product={byslug("ladle")} />
+          </Reveal>
         </div>
       </div>
     </section>
@@ -134,7 +137,7 @@ function PresenterPanel({ product }: { product: Product }) {
   );
 }
 
-/** Stream: dark, text across the top, the whole production window large underneath. */
+/** Stream and Ladle: dark, text across the top, the whole production window large underneath. */
 function StreamPanel({ product }: { product: Product }) {
   return (
     <Link href={`/products/${product.slug}`} className={panelClass(true)}>
@@ -315,6 +318,7 @@ const ALL_APP_ICONS: { src: string; label: string; href: string; tile?: string; 
   { src: "/brand/presenter-mark.png", label: "Presenter", href: "#sermfy-presenter", tile: "bg-white" },
   { src: "/brand/remote-icon.png", label: "Remote", href: "#sermfy-remote", full: true },
   { src: "/brand/camera-icon.png", label: "Camera", href: "#sermfy-camera", full: true },
+  { src: "/brand/ladle-icon.png", label: "Ladle", href: "#ladle", full: true },
 ];
 
 const APP_ICONS = ALL_APP_ICONS.filter((a) => !(MEMBERS_APP_HIDDEN && a.label === "Member"));

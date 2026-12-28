@@ -95,3 +95,11 @@ When a new build goes up, update the version and size in `lib/site.ts` (and in s
   mark is copied from the evventry repo. Sermfy Pulse is left off (owner, 2026-12-04).
 - Customer stories (`TESTIMONIALS` in lib/site.ts) are empty, so the section is hidden on the live
   site. Add only real quotes, with each customer's permission.
+
+## Ladle Data Recovery (2026-12-28)
+
+- `public/screens/ladle-results.webp`: the real app (0.3.0) on a made up memory card with generated
+  pictures, so no one's files are shown. `public/brand/ladle-icon.png` comes from the
+  sermfy-recover repo (`desktop/resources/icon.png`).
+- The download goes through studio.sermfy.com/download/ladle, which counts it. Studio's `feat/ladle`
+  and the installer on R2 (`ladle/latest/Ladle-Setup.exe`) must be live before this page is.

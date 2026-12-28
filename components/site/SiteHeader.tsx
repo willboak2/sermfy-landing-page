@@ -241,6 +241,10 @@ export function ProductTile({
   product: (typeof PRODUCTS)[number];
   small?: boolean;
 }) {
+  // Ladle's own logo is a finished app icon, so it fills the tile.
+  if (product.slug === "ladle") {
+    return <Image src={product.mark.src} alt="" width={product.mark.width} height={product.mark.height} className={`shrink-0 ${small ? "size-11" : "size-14"}`} />;
+  }
   const darkTile = product.slug === "stream" || product.slug === "go";
   const src = darkTile && product.mark.onDark ? product.mark.onDark : product.mark.src;
   return (
